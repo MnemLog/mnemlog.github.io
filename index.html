@@ -168,10 +168,6 @@
     .get:hover { background: #2459dc; }
     .price { margin-top: .9rem; font-weight: 600; }
     .price span { display: inline-block; }
-    .watch { margin-top: .8rem; }
-    .watch button { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1.1rem .55rem; border: 1.5px solid var(--link); border-radius: 99px; background: none; color: var(--link); font: inherit; font-weight: 650; white-space: nowrap; cursor: pointer; }
-    .watch button::before { content: ""; border-left: .7rem solid currentColor; border-block: .42rem solid transparent; }
-    .watch button:hover { background: #2e6bf7; border-color: #2e6bf7; color: #fff; }
     .needs { color: var(--quiet); font-size: .9375rem; }
     .band { max-width: 68rem; margin: 5rem auto 0; }
     .band.narrow { max-width: 44rem; }
@@ -194,7 +190,7 @@
     .card:hover .play { background: #2459dc; }
     dialog { margin: auto; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
     dialog::backdrop { background: rgb(13 14 24 / .8); }
-    dialog video { --shape: 9 / 16; display: block; height: min(90svh, calc(94vw / (var(--shape)))); aspect-ratio: var(--shape); }
+    dialog video { display: block; height: min(90svh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; }
     #shut { position: absolute; z-index: 1; top: .7rem; right: .7rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(13 14 24 / .72); color: #fff; font-size: 1.6rem; line-height: 1; }
     .more { margin-top: 1.5rem; }
     .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
@@ -273,7 +269,6 @@
           <!-- Apple's own badge. Its rules: one to a page, never altered, clear space around it, and only while the app is for sale. -->
           <p class="soon">Coming soon to the App Store</p>
           <p class="price"><span>$7.99 once in the US.</span> <span>No subscription.</span></p>
-          <p class="watch"><button type="button" data-video="argument" data-shape="720 / 1560" aria-label="Play the video The argument, 29 seconds">Watch the 29-second story</button></p>
           <div class="peek small"><img src="tour/record.webp" width="880" height="1912" alt="MnemLog while it records: a timer and a moving sound wave."></div>
         </div>
         <div class="pitch">
@@ -682,7 +677,6 @@
       const name = b.dataset.video;
       close();
       player.setAttribute("aria-label", b.getAttribute("aria-label").replace("Play the video ", ""));
-      film.style.setProperty("--shape", b.dataset.shape || "9 / 16");
       film.poster = `videos/${name}-poster.webp`;
       film.src = `videos/${name}.mp4`;
       player.showModal();
