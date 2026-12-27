@@ -155,8 +155,9 @@
     .cols { columns: 2; column-gap: 2.25rem; column-rule: 1px solid var(--rule); padding-top: 1.2rem; border-top: 1px solid var(--rule); font: 1.06rem/1.6 var(--news); }
     .cols p { margin: 0 0 1rem; line-height: 1.6; orphans: 2; widows: 2; }
     .cols p:first-child::first-letter { float: left; padding: .05em .09em 0 0; font-size: 3.5em; font-weight: 600; line-height: .82; color: var(--link); }
-    .cols .end { font-weight: 700; break-inside: avoid; }
+    .cols .end { break-inside: avoid; }
     .cols .sign { margin-bottom: 0; break-inside: avoid; break-before: avoid; }
+    @media (min-width: 40.01rem) { .cols .end { margin-bottom: 0; } }  /* both columns end on the same line */
     @media (max-width: 40rem) { .cols { columns: 1; } }
     .words { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; line-height: 1.45; }
     .words h2 { display: inline; font-size: 1.5rem; letter-spacing: -.01em; }
@@ -359,7 +360,7 @@
         <p>I built MnemLog on a foundation of accuracy and privacy. Your recordings stay on your iPhone. Nothing goes to an AI service unless you say so.</p>
         <p>Whether you’re recording an interview, a meeting, a class or a PTA chat about the upcoming bake sale, MnemLog is a button away.</p>
         <p class="end">No subscriptions. No upsells. No gotchas. Just an app with a funny name that takes your notes seriously.</p>
-        <p class="sign">– Brian<br><a href="mailto:brian@mnemlog.com">brian@mnemlog.com</a></p>
+        <p class="sign"><a href="mailto:brian@mnemlog.com">brian@mnemlog.com</a></p>
       </div>
     </section>
 
