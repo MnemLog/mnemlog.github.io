@@ -7,6 +7,8 @@
   <title>MnemLog: Sounds funny. Takes notes seriously.</title>
   <meta name="description" content="MnemLog records, transcribes and writes the notes, on your iPhone. $7.99 once, no subscription.">
   <link rel="canonical" href="https://www.mnemlog.com/">
+  <link rel="alternate" hreflang="en" href="https://www.mnemlog.com/">
+  <link rel="alternate" hreflang="es" href="https://www.mnemlog.com/es">
   <meta name="apple-itunes-app" content="app-id=6839473322">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MnemLog">
@@ -127,6 +129,10 @@
     :root { --phone: min(21rem, calc((100svh - 6.5rem) * .4605)); }
     html { scroll-padding-top: 1rem; }
     .top { max-width: 68rem; margin: 0 auto 1rem; display: flex; justify-content: center; }
+    .lang { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; max-width: 68rem; margin: -.5rem auto .5rem; color: var(--quiet); font-size: .9375rem; }
+    .lang a, .lang b { padding-block: .4rem; }
+    .lang b { color: var(--ink); font-weight: 650; }
+    .lang i { color: var(--rule); font-style: normal; }
     .top nav { display: flex; gap: clamp(1rem, 4.4vw, 2.25rem); white-space: nowrap; }
     .top nav a { padding-block: .5rem; color: var(--ink); font-weight: 550; text-decoration: none; }
     .top nav a:hover { color: var(--link); text-decoration: underline; }
@@ -240,7 +246,7 @@
       .open-pop { padding-bottom: 3rem; }
       .band, .band.narrow { max-width: 34rem; margin-top: 4rem; }
       .cards, .plan { grid-template-columns: 1fr; }
-      .hero, .page { max-width: 34rem; }
+      .hero, .page, .lang { max-width: 34rem; }
       .hero { margin-bottom: 2.5rem; }
       .row { grid-template-columns: 1fr; gap: 1.35rem; margin-top: 1.25rem; }
       .row > * + * { margin: 0; padding: 0; border: 0; }
@@ -254,12 +260,13 @@
       #demo + .page { margin-top: .5rem; }
       .page .tabs { margin-top: .75rem; }
     }
-    @media (max-width: 62rem) and (min-width: 44rem) { .band, .band.narrow, .hero, .page { max-width: 44rem; } }
+    @media (max-width: 62rem) and (min-width: 44rem) { .band, .band.narrow, .hero, .page, .lang { max-width: 44rem; } }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
     @media print { details > div { display: block; } }
   </style>
 </head>
 <body>
+  <nav class="lang" aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.5 7h15M4.5 17h15"/></svg><b lang="en">English</b><i aria-hidden="true">|</i><a href="es" lang="es" hreflang="es">Español</a></nav>
   <header class="top">
     <nav aria-label="On this page"><a href="#videos">Mnem What?</a><a href="#plan">Calendar</a><a href="#demo">Try It</a><a href="#faq">FAQ</a><a href="#tips">Pro Tips</a></nav>
   </header>

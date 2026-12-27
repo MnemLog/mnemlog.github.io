@@ -6,6 +6,8 @@
   <title>MnemLog questions and Pro Tips</title>
   <meta name="description" content="What MnemLog for iPhone is, what it does, what it costs, how it keeps your recordings private, and tips for better ones.">
   <link rel="canonical" href="https://www.mnemlog.com/faq">
+  <link rel="alternate" hreflang="en" href="https://www.mnemlog.com/faq">
+  <link rel="alternate" hreflang="es" href="https://www.mnemlog.com/preguntas">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f4fd" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a1b21" media="(prefers-color-scheme: dark)">
@@ -29,6 +31,10 @@
     main, header, footer { max-width: 44rem; margin-inline: auto; }
     a { color: var(--link); text-underline-offset: .2em; }
     a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    .lang { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; max-width: 44rem; margin: -.5rem auto .5rem; color: var(--quiet); font-size: .9375rem; }
+    .lang a, .lang b { padding-block: .4rem; }
+    .lang b { color: var(--ink); font-weight: 650; }
+    .lang i { color: var(--rule); font-style: normal; }
     .brand { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); font-weight: 650; font-size: 1.2rem; text-decoration: none; }
     .brand img { width: 3.5rem; height: 3.5rem; margin-left: -.35rem; }
     h1 { margin-top: 1.5rem; font-size: clamp(2.1rem, 7vw, 3.1rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
@@ -64,6 +70,7 @@
 </head>
 <body>
   <header>
+    <nav class="lang" aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.5 7h15M4.5 17h15"/></svg><b lang="en">English</b><i aria-hidden="true">|</i><a href="preguntas" lang="es" hreflang="es">Español</a></nav>
     <a class="brand" href="/"><img src="logo.png" width="56" height="56" alt="">MnemLog</a>
     <h1>Questions and Pro Tips</h1>
     <nav class="jump" aria-label="On this page">
