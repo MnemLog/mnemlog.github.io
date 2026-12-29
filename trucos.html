@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Made by build-es.py. Change the words there, not here. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trucos | MnemLog</title>
+  <meta name="description" content="Pequeños trucos para tener mejores grabaciones, transcripciones y notas con MnemLog para iPhone.">
+  <link rel="canonical" href="https://www.mnemlog.com/trucos">
+  <link rel="alternate" hreflang="en" href="https://www.mnemlog.com/tips">
+  <link rel="alternate" hreflang="es" href="https://www.mnemlog.com/trucos">
+  <meta name="apple-itunes-app" content="app-id=6839473322">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MnemLog">
+  <meta property="og:title" content="Trucos | MnemLog">
+  <meta property="og:description" content="Pequeños trucos para tener mejores grabaciones, transcripciones y notas con MnemLog para iPhone.">
+  <meta property="og:url" content="https://www.mnemlog.com/trucos">
+  <meta property="og:image" content="https://www.mnemlog.com/share-app.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El logotipo de MnemLog junto a su lema, en inglés.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b21" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    /* Colours are the app's own, as in style.css. */
+    :root {
+      color-scheme: light dark;
+      --canvas: #f3f4fd; --card: #fff; --ink: #171a2b; --quiet: #565c76; --rule: #d3d8ee;
+      --blue: #2e6bf7; --purple: #8054f0; --link: #2459dc;
+      --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --phone: min(21rem, calc((100svh - 5rem) * .4605));
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --canvas: #1a1b21; --card: #25272f; --ink: #f1f2fa; --quiet: #a9aec4; --rule: #363a4c; --blue: #6b98ff; --purple: #a88bff; --link: #8fb0ff; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { background: var(--canvas); color: var(--ink); font: 1.0625rem/1.55 var(--ui); padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 3rem; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+    .page { max-width: 68rem; margin-inline: auto; display: grid; gap: 0 3rem; grid-template-columns: minmax(13rem, 19rem) auto minmax(17rem, 21rem); grid-template-areas: "intro phone pop" "tabs phone pop" "foot phone pop"; grid-template-rows: auto auto 1fr; justify-content: center; }
+    .intro { grid-area: intro; }
+    .brand { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); font-weight: 650; font-size: 1.2rem; text-decoration: none; }
+    .brand img { width: 3.5rem; height: 3.5rem; margin-left: -.35rem; }
+    h1 { margin-top: 1rem; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+    .lead { margin-top: .75rem; color: var(--quiet); }
+
+    .tabs { grid-area: tabs; display: flex; flex-direction: column; gap: .15rem; margin: 1.5rem 0 0 -.9rem; }
+    .tabs button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .55rem .9rem; border: 0; border-radius: 12px; background: none; font-weight: 550; text-align: left; }
+    .tabs button:hover { background: color-mix(in srgb, var(--blue) 8%, transparent); }
+    .tabs button[aria-pressed=true] { background: var(--card); color: var(--link); box-shadow: 0 1px 3px rgb(20 30 80 / .12); }
+    .foot { grid-area: foot; margin-top: 1.5rem; color: var(--quiet); font-size: .9375rem; }
+    .foot p + p { margin-top: .4rem; }
+
+    .phone { grid-area: phone; position: relative; align-self: start; width: var(--phone); border-radius: calc(var(--phone) * .15); padding: calc(var(--phone) * .022); background: #0d0e18; box-shadow: 0 24px 60px rgb(40 50 120 / .25), 0 0 0 1px rgb(255 255 255 / .12); }
+    .screen { position: relative; aspect-ratio: 880 / 1912; border-radius: calc(var(--phone) * .13); overflow: hidden; background: #f3f4fd; }
+    .screen img { display: block; width: 100%; height: 100%; }
+    .spot { position: absolute; padding: 0; border: 2px solid #2e6bf7; border-radius: 12px; background: transparent; animation: glow 2.2s ease-in-out infinite; }
+    .spot.round { border-radius: 50%; }
+    .dark .spot { border-color: #9dbbff; }
+    /* A little room around small buttons, so a fingertip lands. */
+    .spot::before { content: ""; position: absolute; inset: -5px; }
+    .spot:hover { background: rgb(46 107 247 / .2); }
+    .spot.seen { animation: none; border-style: dashed; border-width: 1.5px; opacity: .75; }
+    .spot[aria-expanded=true] { animation: none; opacity: 1; border: 3px solid #8054f0; background: rgb(128 84 240 / .16); }
+    .dark .spot[aria-expanded=true] { border-color: #fff; background: rgb(255 255 255 / .2); }
+    .spot:focus-visible { outline-offset: 2px; }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(46 107 247 / .5); } 50% { box-shadow: 0 0 0 6px rgb(46 107 247 / .12); } }
+
+    .side { grid-area: pop; position: relative; }
+    .hint { position: absolute; top: var(--hint, 38%); padding-left: 2.4rem; color: var(--quiet); }
+    .hint svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; fill: none; stroke: var(--purple, #8054f0); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .hint .halo { stroke: var(--card); stroke-width: 10; }
+    .hint strong { display: block; color: var(--ink); font-size: 1.3rem; line-height: 1.25; margin-bottom: .35rem; }
+    .hint .aim { display: none; }
+    @media (hover: hover) and (pointer: fine) and (min-width: 62.01rem) { .hint .aim { display: block; } .hint .tap { display: none; } }
+    .pop { position: absolute; top: var(--y, 0px); left: 0; right: 0; padding: 1.15rem 1.25rem 1rem; border-radius: 18px; background: var(--card); box-shadow: 0 14px 40px rgb(40 50 120 / .2), 0 0 0 1px var(--rule); }
+    .pop.in { animation: pop .22s cubic-bezier(.2, .9, .3, 1.2); }
+    .pop::before { content: ""; position: absolute; left: -8px; top: var(--arrow, 30px); width: 16px; height: 16px; background: var(--card); transform: rotate(45deg); box-shadow: -1px 1px 0 var(--rule); }
+    @keyframes pop { from { opacity: 0; transform: translateX(-10px) scale(.97); } }
+    .pop h2 { padding-right: 2.25rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.01em; outline: none; }
+    .pop p { margin-top: .5rem; }
+    .pop .needs { color: var(--quiet); font-size: .9375rem; }
+    .close { position: absolute; top: .55rem; right: .55rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: none; color: var(--quiet); font-size: 1.5rem; line-height: 1; }
+    .close:hover { background: color-mix(in srgb, var(--blue) 10%, transparent); }
+    .steps { display: flex; justify-content: space-between; align-items: center; margin-top: .9rem; }
+    .steps span { color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+    .next { padding: .5rem 1.1rem; border: 0; border-radius: 99px; background: #2e6bf7; color: #fff; font-weight: 600; }
+    .next:hover { background: #2459dc; }
+
+    @media (max-width: 62rem) {
+      :root { --phone: min(21rem, 82vw); }
+      body { padding-inline: 1rem; }
+      .page { display: block; max-width: 34rem; }
+      .tabs { flex-direction: row; overflow-x: auto; margin: 1.25rem -1rem 0; padding: .25rem 1rem .75rem; gap: .4rem; scrollbar-width: none; }
+      .tabs button { flex: none; padding: .55rem 1rem; border-radius: 99px; background: var(--card); }
+      .tabs button[aria-pressed=true] { background: #2e6bf7; color: #fff; }
+      .hint { display: none; }
+      .phone { margin: .75rem auto 0; }
+      .foot { text-align: center; }
+      .pop { position: fixed; z-index: 5; top: auto; bottom: max(.75rem, env(safe-area-inset-bottom)); left: .75rem; right: .75rem; max-width: 32rem; margin-inline: auto; }
+      .pop::before { display: none; }
+      .open-pop { padding-bottom: 18rem; }
+      @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
+    }
+    @media (prefers-reduced-motion: reduce) { .spot, .pop.in { animation: none; } .spot:not(.seen) { box-shadow: 0 0 0 4px rgb(46 107 247 / .18); } }
+  
+    /* The rest of the front page */
+    .answers { margin-top: .5rem; border-top: 1px solid var(--rule); }
+    details { border-bottom: 1px solid var(--rule); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: none; color: var(--blue); font-size: 1.5rem; font-weight: 400; line-height: 1; }
+    details[open] summary::after { content: "\2212"; }
+    details > div { padding-bottom: 1.1rem; }
+    details p + p, details ul { margin-top: .6rem; }
+    ul, ol { padding-left: 1.3rem; }
+    li + li { margin-top: .4rem; }
+    .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2rem; margin-top: 1.25rem; }
+    .tips > div { position: relative; min-height: 4.5rem; padding-left: 5.6rem; }
+    .tips svg { position: absolute; left: 0; top: .2rem; width: 4.5rem; height: 4.5rem; }
+    .tips dt { font-weight: 650; }
+    .tips dd { margin: .15rem 0 0; color: var(--quiet); }
+    :root { --phone: min(21rem, calc((100svh - 6.5rem) * .4605)); }
+    html { scroll-padding-top: 1rem; }
+    .top { max-width: 68rem; margin: 0 auto 1rem; display: flex; justify-content: center; }
+    .lang { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; max-width: 68rem; margin: -.5rem auto .5rem; color: var(--quiet); font-size: .9375rem; }
+    .lang a, .lang b { padding-block: .4rem; }
+    .lang b { color: var(--ink); font-weight: 650; }
+    .lang i { color: var(--rule); font-style: normal; }
+    .top nav { display: flex; gap: clamp(1rem, 4.4vw, 2.25rem); white-space: nowrap; }
+    .top nav a { padding-block: .5rem; color: var(--ink); font-weight: 550; text-decoration: none; }
+    .top nav a:hover { color: var(--link); text-decoration: underline; }
+    .hero { max-width: 68rem; margin: 0 auto 3.5rem; }
+    .title-row { position: relative; text-align: center; }
+    /* Three iPhones standing on the line under the tagline: recording (above the middle of the App Store button), transcript, notes (at the right edge).
+       Smaller windows show the first and last, phones only .small, under the price. */
+    .peek { position: absolute; left: calc((100% * 3.85 / 3.37 + var(--gap, 4rem)) / 2 - 4.7rem); bottom: -1.75rem; width: 9.4rem; height: 14.8rem; padding: .3rem .3rem 0; border-radius: 1.5rem 1.5rem 0 0; overflow: hidden; background: #0d0e18; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 6px 30px rgb(40 50 120 / .22); clip-path: inset(-3rem -3rem 0 -3rem); }
+    .peek.mid { left: calc(((100% * 3.85 / 3.37 + 4rem) / 2 + 100% - 4.7rem) / 2 - 4.7rem); }
+    .peek.small { display: none; }
+    .peek.after { left: auto; right: 0; margin: 0; }
+    .peek img { display: block; width: 100%; height: auto; border-radius: 1.2rem 1.2rem 0 0; }
+    .lockup { display: inline-flex; align-items: center; gap: .2em; color: var(--ink); font-size: clamp(2.6rem, 11vw, 4.25rem); font-weight: 750; line-height: 1; letter-spacing: -.035em; text-decoration: none; }
+    .lockup img { width: 1.76em; height: 1.76em; margin-block: -.1em; }
+    .lockup sup { align-self: flex-start; margin: 1.8em 0 0 -.5em; font-size: .28em; font-weight: 600; letter-spacing: 0; line-height: 1; }
+    .hero h1 { margin: .5rem 0 0; color: var(--link); font-size: clamp(1rem, 5vw, 1.9rem); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+    .hero h1 span { color: var(--purple); }
+    .store { text-align: center; }
+    .pitch { text-align: right; }
+    .row { display: grid; grid-template-columns: 1.35fr 1.15fr .87fr; margin-top: 1.75rem; padding-block: 1.5rem; border-block: 1px solid var(--rule); }
+    .row > * + * { margin-left: calc(var(--gap, 4rem) / 2); padding-left: calc(var(--gap, 4rem) / 2); border-left: 1px solid var(--rule); }
+    .words { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; line-height: 1.45; }
+    .words h2 { display: inline; font-size: 1.5rem; letter-spacing: -.01em; }
+    .words .say, .words .part { display: inline; margin-left: .3rem; color: var(--quiet); }
+    .words .part { color: var(--link); font-style: italic; }
+    .words ol { margin: .35rem 0 0; padding-left: 1.3rem; }
+    .words li + li { margin-top: .15rem; }
+    .hero .lead { margin-top: 0; color: var(--ink); font-size: min(1.125rem, 1.6vw); line-height: 1.4; text-wrap: balance; }
+    .stay { margin-top: .9rem; font-weight: 600; text-wrap: balance; }
+    .stay span { display: block; margin-top: .2rem; color: var(--quiet); font-size: .9375rem; font-weight: 450; text-wrap: balance; }
+    .pitch .needs { margin-top: .7rem; }
+    .pitch .needs span { display: inline-block; }
+    .page { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "tabs phone pop" "foot phone pop"; grid-template-rows: auto 1fr; }
+    .page .tabs { margin-top: 0; }
+    .page .foot { align-self: end; text-wrap: balance; }
+    .try { display: none; }
+    .buy { margin-top: 2.25rem; text-align: center; }
+    .badge { display: inline-block; line-height: 0; border-radius: 9px; }
+    .badge img { width: auto; height: 50px; }
+    .soon { padding-block: .55rem; font-size: 1.25rem; font-weight: 750; line-height: 1.4; letter-spacing: -.01em; }
+    .get { display: inline-block; padding: .7rem 1.5rem .75rem; border-radius: 99px; background: #2e6bf7; color: #fff; font-weight: 650; text-decoration: none; }
+    .get:hover { background: #2459dc; }
+    .price { margin-top: .9rem; font-weight: 600; }
+    .price span { display: inline-block; }
+    .needs { color: var(--quiet); font-size: .9375rem; }
+    .band { max-width: 68rem; margin: 5rem auto 0; }
+    .band.narrow { max-width: 44rem; }
+    .hero + .band { margin-top: 0; }
+    #demo + .page { margin-top: 2rem; }
+    .band > h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+    .band h3 { margin-top: 2.25rem; font-size: 1.25rem; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+    .cards li { margin: 0; display: flex; }
+    .card { display: flex; flex-direction: column; width: 100%; padding: 1.4rem 0 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--card); text-align: left; box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .18s; }
+    .card:hover { box-shadow: 0 0 0 2px var(--blue); }
+    .card > span:not(.art) { margin-inline: 1.4rem; }
+    .label { align-self: flex-start; padding: .2rem .8rem .25rem; border-radius: 99px; background: #2e6bf7; color: #fff; font-size: .9375rem; font-weight: 600; }
+    .title { margin-top: .75rem; font-size: 1.5rem; font-weight: 750; line-height: 1.15; letter-spacing: -.02em; }
+    .about { margin-top: .4rem; margin-bottom: 1.1rem; color: var(--quiet); }
+    .art { position: relative; display: block; margin-top: auto; background: #efeffd; }
+    .art img { display: block; width: 100%; height: auto; }
+    .play { position: absolute; right: .9rem; bottom: .9rem; display: flex; align-items: center; gap: .55rem; padding: .5rem 1rem .5rem .95rem; border-radius: 99px; background: #2e6bf7; color: #fff; font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgb(20 30 80 / .35); }
+    .play::before { content: ""; border-left: .8rem solid #fff; border-block: .5rem solid transparent; }
+    .card:hover .play { background: #2459dc; }
+    dialog { margin: auto; padding: 0; max-width: none; max-height: none; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+    dialog::backdrop { background: rgb(13 14 24 / .8); }
+    dialog video { display: block; height: min(90svh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; }
+    .hot { position: absolute; padding: 0; border: 0; border-radius: 1.1rem; background: transparent; cursor: pointer; }
+    .hot:hover, .hot:focus-visible { outline: 3px solid #12122a; outline-offset: 3px; }
+    .hot[hidden] { display: none; }
+    .hot.next { top: .7rem; left: .7rem; height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; background: rgb(13 14 24 / .72); color: #fff; font-size: .9375rem; font-weight: 600; }
+    a.hot { border-radius: .6rem; }
+    #shut { position: absolute; z-index: 1; top: .7rem; right: .7rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(13 14 24 / .72); color: #fff; font-size: 1.6rem; line-height: 1; }
+    .more { margin-top: 1.5rem; }
+    .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .plan > div { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--rule); }
+    .plan h3 { margin: 1.4rem 1.5rem 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; text-decoration: none; }
+    .plan p { margin: .5rem 1.5rem 1.4rem; color: var(--quiet); }
+    .plan svg { display: block; width: 100%; height: auto; margin-top: auto; }
+    .plan + p { margin-top: 1rem; color: var(--quiet); font-size: .9375rem; }
+    .ask { text-align: center; }
+    .ask p { margin-top: .5rem; font-size: 1.25rem; }
+    #copy { margin-left: .4rem; padding: .35rem .95rem .4rem; border: 0; border-radius: 99px; background: #2e6bf7; color: #fff; font-size: 1rem; font-weight: 600; }
+    #copy:hover { background: #2459dc; }
+    .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ask small { display: block; margin-top: .6rem; color: var(--quiet); font-size: .9375rem; }
+    .legal { display: flex; justify-content: center; gap: 1.5rem; margin: 3rem auto 0; font-size: .9375rem; }
+    .credit { max-width: 34rem; margin: 1rem auto 0; color: var(--quiet); font-size: .8125rem; text-align: center; text-wrap: balance; }
+    /* Beside the recording iPhone: the menu, name and tagline line up with the left edge of the page. */
+    @media (min-width: 62.01rem) {
+      .top { justify-content: flex-start; }
+      .title-row { text-align: left; }
+      .lockup img { margin-left: -.176em; } /* the picture has a clear border */
+    }
+    @media (min-width: 62.01rem) and (max-width: 72rem) {
+      .lockup { font-size: 3.75rem; }
+      .hero h1 { font-size: 1.55rem; }
+      .hero { --gap: 2rem; }
+      .top nav { gap: 1rem; font-size: .9375rem; }
+      .hero .needs { font-size: .875rem; }
+      .peek { height: 13.65rem; }
+      .peek.mid { display: none; }
+    }
+    @media (max-width: 62rem) {
+      :root { --phone: min(21rem, 82vw); }
+      .open-pop { padding-bottom: 3rem; }
+      .band, .band.narrow { max-width: 34rem; margin-top: 4rem; }
+      .cards, .plan { grid-template-columns: 1fr; }
+      .hero, .page, .lang { max-width: 34rem; }
+      .hero { margin-bottom: 2.5rem; }
+      .row { grid-template-columns: 1fr; gap: 1.35rem; margin-top: 1.25rem; }
+      .row > * + * { margin: 0; padding: 0; border: 0; }
+      .pitch, .store { text-align: center; }
+      .store { order: 1; }
+      .title-row .peek { display: none; }
+      .peek.small { display: block; position: static; box-sizing: border-box; width: 12rem; height: 16rem; margin: 1.5rem auto -1.5rem; }
+      .top nav { gap: clamp(.65rem, 3vw, 2.25rem); font-size: clamp(.75rem, 3.75vw, 1.0625rem); }
+      .hero .lead { font-size: 1.1875rem; }
+      .try { display: block; color: var(--quiet); }
+      #demo + .page { margin-top: .5rem; }
+      .page .tabs { margin-top: .75rem; }
+    }
+    @media (max-width: 62rem) and (min-width: 44rem) { .band, .band.narrow, .hero, .page, .lang { max-width: 44rem; } }
+    @media (prefers-reduced-motion: reduce) { .card, .tile { transition: none; } }
+    .top nav a[aria-current] { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .tile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.1rem; padding: 1.3rem 1.4rem; border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .18s; }
+    .tile:hover { box-shadow: 0 0 0 2px var(--blue); }
+    .tile svg { grid-row: span 2; color: var(--blue); }
+    .tile b { align-self: end; font-size: 1.3rem; font-weight: 750; line-height: 1.2; letter-spacing: -.015em; }
+    .tile span { align-self: start; color: var(--quiet); font-size: .9688rem; line-height: 1.4; }
+    .by { margin-top: 1.75rem; text-align: center; }
+    /* Video Guides, Pro Tips and FAQ */
+    .sub { max-width: 68rem; margin: 1.5rem auto 0; }
+    .sub .lockup { font-size: 2.1rem; }
+    .sub h1 { margin-top: 1.25rem; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; }
+    .sub .lead { font-size: 1.1875rem; }
+    .sub + .band { margin-top: 1.5rem; }
+    .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+    .howto .steps { display: block; margin: 0; padding: 1.25rem 1.4rem; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); }
+    .howto .steps:last-child { grid-column: 1 / -1; }
+    .howto .steps h3 { margin: 0 0 .6rem; text-decoration: none; }
+    .howto .steps p { margin-top: .8rem; }
+    .howto + p { margin-top: 1rem; color: var(--quiet); font-size: .9375rem; }
+    @media (max-width: 62rem) {
+      .top nav { gap: clamp(.5rem, 2.7vw, 2.25rem); font-size: clamp(.7rem, 3.45vw, 1.0625rem); }
+      .tiles, .howto { grid-template-columns: 1fr; gap: .9rem; }
+      .howto .steps:last-child { grid-column: auto; }
+      .sub { max-width: 34rem; }
+    }
+    @media (max-width: 62rem) and (min-width: 44rem) { .sub { max-width: 44rem; } }
+    @media print { details > div { display: block; } }
+    .hero h1 { font-size: clamp(.8rem, 4.05vw, 1.55rem); }
+    @media (min-width: 62.01rem) { .hero h1 { font-size: 1.5rem; } .top nav { gap: 1.5rem; } }
+    @media (min-width: 62.01rem) and (max-width: 72rem) { .hero h1 { font-size: 1.25rem; } .top nav { gap: .9rem; font-size: .875rem; } }
+    @media (max-width: 62rem) { .top nav { gap: clamp(.45rem, 2.3vw, 2rem); font-size: clamp(.66rem, 3.2vw, 1.0625rem); } }
+  </style>
+</head>
+<body>
+  <nav class="lang" aria-label="Idioma"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.5 7h15M4.5 17h15"/></svg><a href="tips" lang="en" hreflang="en">English</a><i aria-hidden="true">|</i><b lang="es">Español</b></nav>
+  <header class="top">
+    <nav aria-label="Menú"><a href="es#videos">¿Mnem qué?</a><a href="es#demo">Pruébalo</a><a href="guias">Guías en video</a><a href="trucos" aria-current="page">Trucos</a><a href="preguntas">Preguntas</a></nav>
+  </header>
+
+  <main>
+    <div class="sub">
+      <a class="lockup" href="es"><img src="logo.png" width="130" height="130" alt="">MnemLog</a>
+      <h1>Trucos</h1>
+      <p class="lead">Pequeños trucos para grabar mejor.</p>
+    </div>
+
+    <section class="band" aria-label="Trucos">
+    <dl class="tips">
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M29 22v-3.5a7 7 0 0 1 14 0V22" fill="none" stroke="#565c76" stroke-width="3"/><path d="M22 34a14 13 0 0 1 28 0v16a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#7b86ad"/><rect x="27" y="40" width="18" height="11" rx="3" fill="#565c76"/><path d="M27 44h18" stroke="#aeb6d4" stroke-width="1.5"/><path d="M30 30h12" stroke="#565c76" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="27" fill="none" stroke="#e5344b" stroke-width="5"/><path d="M17 17l38 38" stroke="#e5344b" stroke-width="5"/></svg>Pon tu iPhone cerca de las voces</dt><dd>En la mesa, no en la mochila. Un sonido claro es lo que más mejora la transcripción.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#3b3f52"/><circle cx="36" cy="36" r="24" fill="#ff9500"/><path d="M52 36c0-1.7-1.8-3-4-3h-8.5L31 20.5h-4L30.8 33H24l-3.5-4.5h-3L19.5 36l-2 7.5h3L24 39h6.8L27 51.5h4L39.5 39H48c2.2 0 4-1.3 4-3z" fill="#fff"/></svg>Activa el modo de avión</dt><dd>Hazlo antes de grabar y las llamadas no interrumpirán. Deja también el Wi-Fi apagado. Desactívalo al terminar para volver a tener llamadas y notas de IA.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="6" y="23" width="60" height="26" rx="13" fill="#f0435a"/><circle cx="16" cy="36" r="3" fill="#fff"/><text x="22" y="39.7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="10.5" textLength="37" lengthAdjust="spacingAndGlyphs" font-weight="650" fill="#fff">Grabar</text></svg>Graba con un toque</dt><dd>Agrega el botón Grabar a la pantalla de bloqueo, al Centro de control o al botón de acción.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="14" y="17" width="44" height="40" rx="7" fill="#fff" stroke="#2e6bf7" stroke-width="3.5"/><path d="M14 29h44" stroke="#2e6bf7" stroke-width="3.5"/><path d="M25 12v9M47 12v9" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="43" r="8" fill="#f0435a"/></svg>Deja que tu calendario te avise</dt><dd>En Ajustes, en Más opciones, activa «Preguntar por las próximas reuniones». Di que sí ahora y no te preguntará cuando empiece la reunión.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><g transform="translate(25.5 22) scale(1)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g></svg>Marca lo importante</dt><dd>Toca la bandera cuando se diga algo importante. Las notas le dan más peso.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="27" cy="44" r="19" fill="#54508a"/><g transform="translate(18.5 32.5) scale(0.8)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g><path d="M38 9h22a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H48l-7 6v-6h-3a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#fff"/><path d="M40 17.5h18M40 24h11" stroke="#2e6bf7" stroke-width="2.8" stroke-linecap="round"/></svg>Mantén presionada la bandera para agregar una nota</dt><dd>Escribe unas palabras mientras la grabación continúa.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><path d="M25 28h4.5l2.5-4h8l2.5 4H47a3.5 3.5 0 0 1 3.5 3.5V44a3.5 3.5 0 0 1-3.5 3.5H25a3.5 3.5 0 0 1-3.5-3.5V31.5A3.5 3.5 0 0 1 25 28z" fill="#fff"/><circle cx="36" cy="37.5" r="6.5" fill="none" stroke="#54508a" stroke-width="2.8"/></svg>Fotografía el pizarrón</dt><dd>Toca la cámara mientras grabas. La foto aparece en ese momento de la transcripción, y las notas pueden usar sus palabras.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><circle cx="17" cy="24" r="9" fill="#f28c28"/><text x="17" y="27" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">CA</text><text x="30" y="28.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#c25e00">Carol</text><circle cx="17" cy="48" r="9" fill="#2fae5b"/><text x="17" y="51" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">BO</text><text x="30" y="52.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#1b7f3e">Bob</text></svg>Pon cada nombre una sola vez</dt><dd>Toca a una persona y escribe su nombre. Aparece en toda la grabación.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M12 16h48M12 58h34" stroke="#c3c9e0" stroke-width="4" stroke-linecap="round"/><rect x="6" y="24" width="60" height="26" rx="8" fill="#dbe6ff"/><circle cx="19" cy="37" r="8" fill="#2e6bf7"/><path d="M16.8 33.2v7.6l6-3.8z" fill="#fff"/><path d="M33 33h26M33 41h17" stroke="#2e6bf7" stroke-width="4" stroke-linecap="round"/></svg>Toca una frase para escucharla</dt><dd>Si una línea te parece rara, escucha lo que se dijo de verdad.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><text x="36" y="29" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="650" fill="#171a2b">¿Alicia?</text><circle cx="24" cy="48" r="10" fill="#2fae5b"/><path d="M19.5 48.3l3.2 3.2 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="48" r="10" fill="#dbe6ff"/><path d="M43.5 52.5l.8-3.3 6.3-6.3 2.5 2.5-6.3 6.3z" fill="#2e6bf7"/></svg>Confirma cómo se escribe</dt><dd>Responde a «¿Están bien escritos?» y MnemLog recordará esos nombres y términos la próxima vez.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M33 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7zM54 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7z" fill="#2e6bf7"/></svg>Comprueba una cita</dt><dd>Toca las comillas en la página Grabaciones y pégala. MnemLog encuentra el momento y muestra qué palabras cambian.</dd></div>
+      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M27 29h-5a4 4 0 0 0-4 4v20a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V33a4 4 0 0 0-4-4h-5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><path d="M36 13v31M28.5 37l7.5 7.5 7.5-7.5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Importa grabaciones</dt><dd>Trae audio de otras apps, dispositivos o archivos. Toca la flecha en la página Grabaciones, o comparte la grabación y elige MnemLog.</dd></div>
+    </dl>
+    </section>
+
+    <section class="band ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">¿Alguna pregunta?</h2>
+      <p>Escríbenos: <a id="address" href="mailto:hello@mnemlog.com">hello@mnemlog.com</a> <button id="copy" type="button" hidden>Copiar</button></p>
+      <span class="said" id="said" role="status"></span>
+      <small>Por favor, no envíes grabaciones ni claves de IA.</small>
+    </section>
+  </main>
+
+  <footer class="legal"><a href="privacy">Privacidad (en inglés)</a><a href="support">Ayuda (en inglés)</a></footer>
+  <p class="credit">Apple, el logotipo de Apple, App Store e iPhone son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países.</p>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    /* An email link does nothing on a computer with no email app set up, so the address can be copied too. */
+    const copy = $("copy");
+    copy.hidden = false;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText("hello@mnemlog.com");
+        copy.textContent = "Copiado"; $("said").textContent = "Dirección copiada";
+      } catch {
+        getSelection().selectAllChildren($("address"));
+        copy.textContent = "Seleccionado"; $("said").textContent = "Dirección seleccionada, lista para copiar";
+      }
+      setTimeout(() => { copy.textContent = "Copiar"; $("said").textContent = ""; }, 2500);
+    };
+  </script>
+</body>
+</html>

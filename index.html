@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Made by build-home.py. Change the words there, in tour.html or in faq.html, not here. -->
+<!-- Made by build-home.py. Change the words there, in tour.html or in words.html, not here. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,7 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>{ const to = {"faq": "faq", "tips": "tips", "setup": "guides", "story": "faq#maker", "iphones": "faq#iphones"}[location.hash.slice(1)]; if (to) location.replace(to); }</script>
   <style>
     /* Colours are the app's own, as in style.css. */
     :root {
@@ -156,20 +157,6 @@
     .pitch { text-align: right; }
     .row { display: grid; grid-template-columns: 1.35fr 1.15fr .87fr; margin-top: 1.75rem; padding-block: 1.5rem; border-block: 1px solid var(--rule); }
     .row > * + * { margin-left: calc(var(--gap, 4rem) / 2); padding-left: calc(var(--gap, 4rem) / 2); border-left: 1px solid var(--rule); }
-    .band .key { margin-top: 1.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
-    .band .powers { margin-top: .5rem; font-style: italic; }
-    /* The story, set like a newspaper: headline, rule, two columns. */
-    .story { --news: ui-serif, "New York", Georgia, "Times New Roman", serif; }
-    .story .kick { margin: 0 0 .6rem; font-weight: 700; color: var(--link); }
-    .story .cols p { break-inside: avoid; text-wrap: pretty; }
-    .story > h2 { margin: 0 0 1.4rem; font: 600 clamp(2rem, 5.6vw, 3rem)/1.15 var(--news); letter-spacing: -.01em; }
-    .cols { columns: 2; column-gap: 2.25rem; column-rule: 1px solid var(--rule); padding-top: 1.2rem; border-top: 1px solid var(--rule); font: 1.06rem/1.6 var(--news); }
-    .cols p { margin: 0 0 1rem; line-height: 1.6; orphans: 2; widows: 2; }
-    .cols p:first-child::first-letter { float: left; padding: .05em .09em 0 0; font-size: 3.5em; font-weight: 600; line-height: .82; color: var(--link); }
-    .cols .end { break-inside: avoid; }
-    .cols .sign { margin-bottom: 0; break-inside: avoid; break-before: avoid; }
-    @media (min-width: 40.01rem) { .cols .end { margin-bottom: 0; } }  /* both columns end on the same line */
-    @media (max-width: 40rem) { .cols { columns: 1; } }
     .words { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; line-height: 1.45; }
     .words h2 { display: inline; font-size: 1.5rem; letter-spacing: -.01em; }
     .words .say, .words .part { display: inline; margin-left: .3rem; color: var(--quiet); }
@@ -213,9 +200,14 @@
     .play { position: absolute; right: .9rem; bottom: .9rem; display: flex; align-items: center; gap: .55rem; padding: .5rem 1rem .5rem .95rem; border-radius: 99px; background: #2e6bf7; color: #fff; font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgb(20 30 80 / .35); }
     .play::before { content: ""; border-left: .8rem solid #fff; border-block: .5rem solid transparent; }
     .card:hover .play { background: #2459dc; }
-    dialog { margin: auto; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+    dialog { margin: auto; padding: 0; max-width: none; max-height: none; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
     dialog::backdrop { background: rgb(13 14 24 / .8); }
     dialog video { display: block; height: min(90svh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; }
+    .hot { position: absolute; padding: 0; border: 0; border-radius: 1.1rem; background: transparent; cursor: pointer; }
+    .hot:hover, .hot:focus-visible { outline: 3px solid #12122a; outline-offset: 3px; }
+    .hot[hidden] { display: none; }
+    .hot.next { top: .7rem; left: .7rem; height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; background: rgb(13 14 24 / .72); color: #fff; font-size: .9375rem; font-weight: 600; }
+    a.hot { border-radius: .6rem; }
     #shut { position: absolute; z-index: 1; top: .7rem; right: .7rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(13 14 24 / .72); color: #fff; font-size: 1.6rem; line-height: 1; }
     .more { margin-top: 1.5rem; }
     .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
@@ -242,7 +234,7 @@
       .lockup { font-size: 3.75rem; }
       .hero h1 { font-size: 1.55rem; }
       .hero { --gap: 2rem; }
-      .top nav { gap: 1.5rem; }
+      .top nav { gap: 1rem; font-size: .9375rem; }
       .hero .needs { font-size: .875rem; }
       .peek { height: 13.65rem; }
       .peek.mid { display: none; }
@@ -267,14 +259,41 @@
       .page .tabs { margin-top: .75rem; }
     }
     @media (max-width: 62rem) and (min-width: 44rem) { .band, .band.narrow, .hero, .page, .lang { max-width: 44rem; } }
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .card, .tile { transition: none; } }
+    .top nav a[aria-current] { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .tile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.1rem; padding: 1.3rem 1.4rem; border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .18s; }
+    .tile:hover { box-shadow: 0 0 0 2px var(--blue); }
+    .tile svg { grid-row: span 2; color: var(--blue); }
+    .tile b { align-self: end; font-size: 1.3rem; font-weight: 750; line-height: 1.2; letter-spacing: -.015em; }
+    .tile span { align-self: start; color: var(--quiet); font-size: .9688rem; line-height: 1.4; }
+    .by { margin-top: 1.75rem; text-align: center; }
+    /* Video Guides, Pro Tips and FAQ */
+    .sub { max-width: 68rem; margin: 1.5rem auto 0; }
+    .sub .lockup { font-size: 2.1rem; }
+    .sub h1 { margin-top: 1.25rem; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; }
+    .sub .lead { font-size: 1.1875rem; }
+    .sub + .band { margin-top: 1.5rem; }
+    .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+    .howto .steps { display: block; margin: 0; padding: 1.25rem 1.4rem; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); }
+    .howto .steps:last-child { grid-column: 1 / -1; }
+    .howto .steps h3 { margin: 0 0 .6rem; text-decoration: none; }
+    .howto .steps p { margin-top: .8rem; }
+    .howto + p { margin-top: 1rem; color: var(--quiet); font-size: .9375rem; }
+    @media (max-width: 62rem) {
+      .top nav { gap: clamp(.5rem, 2.7vw, 2.25rem); font-size: clamp(.7rem, 3.45vw, 1.0625rem); }
+      .tiles, .howto { grid-template-columns: 1fr; gap: .9rem; }
+      .howto .steps:last-child { grid-column: auto; }
+      .sub { max-width: 34rem; }
+    }
+    @media (max-width: 62rem) and (min-width: 44rem) { .sub { max-width: 44rem; } }
     @media print { details > div { display: block; } }
   </style>
 </head>
 <body>
   <nav class="lang" aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.5 7h15M4.5 17h15"/></svg><b lang="en">English</b><i aria-hidden="true">|</i><a href="es" lang="es" hreflang="es">Español</a></nav>
   <header class="top">
-    <nav aria-label="On this page"><a href="#videos">Mnem What?</a><a href="#plan">Calendar</a><a href="#demo">Test Drive</a><a href="#faq">FAQ</a><a href="#tips">Pro Tips</a></nav>
+    <nav aria-label="Menu"><a href="/#videos">Mnem What?</a><a href="/#demo">Test Drive</a><a href="guides">Video Guides</a><a href="tips">Pro Tips</a><a href="faq">FAQ</a></nav>
   </header>
 
   <main>
@@ -300,7 +319,7 @@
         </div>
         <div class="pitch">
           <p class="lead">MnemLog records, transcribes and writes notes on your iPhone.</p>
-          <p class="needs">iPhone 11 or later with iOS 26. <span>Older iPhone? <a href="#iphones" id="older">Check this first</a>.</span></p>
+          <p class="needs">iPhone 11 or later with iOS 26. <span>Older iPhone? <a href="faq#iphones">Check this first</a>.</span></p>
         </div>
       </div>
     </div>
@@ -352,7 +371,7 @@
     </section>
     <div class="page">
       <p class="try">Go ahead, tap a glowing button.</p>
-      <noscript><p>The demo needs JavaScript. The questions below cover the same ground in words.</p></noscript>
+      <noscript><p>The demo needs JavaScript. The <a href="faq">FAQ</a> covers the same ground in words.</p></noscript>
       <nav class="tabs" id="tabs" aria-label="Screens of the demo"></nav>
       <div class="phone"><div class="screen" id="screen"><img id="shot" src="tour/record.webp" width="880" height="1912" alt=""></div></div>
       <div class="side" id="side">
@@ -368,156 +387,13 @@
       <div class="foot"><p><i>*Simulated recordings, transcripts and summaries</i></p></div>
     </div>
 
-    <section class="band narrow story" id="story" aria-labelledby="story-title">
-      <p class="kick">Made by a reporter</p>
-      <h2 id="story-title">Transcribing hours of interviews took the fun out of writing.</h2>
-      <div class="cols">
-        <p>Every reporter who’s ever faced a tight deadline knows the hassle of trying to find a killer quote buried somewhere in a bunch of babbling.</p>
-        <p>AI recording devices promise to make that job easier than ever, and even when they deliver, they end up costing a lot. I tried several of them, and they left me disappointed.</p>
-        <p>That’s why I created MnemLog, an app with accuracy and privacy at its core.</p>
-        <p>Your recordings stay on your iPhone. Nothing goes to an AI service unless you say so.</p>
-        <p>Whether you’re recording an interview, a meeting, a class or a PTA chat about the upcoming bake sale, MnemLog is a button away.</p>
-        <p class="end">No subscriptions. No upsells. No gotchas. Just an app with a funny name that takes your notes seriously.</p>
-        <p class="sign"><a href="mailto:brian@mnemlog.com">brian@mnemlog.com</a></p>
+    <section class="band" aria-label="More about MnemLog">
+      <div class="tiles">
+        <a class="tile" href="guides"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="7"/><path d="M20 17.5v13l11-6.5z" fill="currentColor"/></svg><b>Video Guides</b><span>Set up MnemLog in about a minute.</span></a>
+        <a class="tile" href="tips"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 34h14M19 40h10M17 34c0-5-6-7-6-15a13 13 0 0 1 26 0c0 8-6 10-6 15"/></svg><b>Pro Tips</b><span>Small tricks for better recordings.</span></a>
+        <a class="tile" href="faq"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H25l-9 7v-7H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M20 19a4 4 0 1 1 5.6 3.6c-1.1.5-1.6 1.2-1.6 2.4"/><path d="M24 29.5v.1"/></svg><b>FAQ</b><span>Privacy, prices and everything else.</span></a>
       </div>
-    </section>
-
-    <section class="band narrow" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
-    <h3>About MnemLog</h3>
-    <div class="answers">
-      <details>
-        <summary>What is MnemLog? (And why the weird name?)</summary>
-        <div>
-          <p>MnemLog was designed by a journalist who wishes he'd had a tool like this back in ye olden days. It records, transcribes and summarizes interviews, classes, meetings and anything similar, so you can stay in the moment. Or totally zone out, without paying the price later.</p>
-          <p>The name comes from <i>mneme</i>, the Greek word for memory. It's the same root as <i>mnemonic</i>.</p>
-        </div>
-      </details>
-      <details>
-        <summary>What does MnemLog do?</summary>
-        <div>
-          <p>It records, or imports a recording from another app or device. Then it gives you a full transcript you can search, and tells the speakers apart. You can:</p>
-          <ul>
-            <li>Name the speakers, and correct names and terms it misheard.</li>
-            <li>Mark important moments as they happen.</li>
-            <li>Take photos while you record, such as the slides or who's speaking.</li>
-            <li>Check a quote against what was really said.</li>
-            <li>Get notes and a summary, with links back to the recording.</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>I already have an app that does this. Why use MnemLog?</summary>
-        <div>
-          <p>Because MnemLog is designed by and for someone who doesn't want to pay 200 smackeroos for a voice recorder, and then pay for a monthly subscription with a monthly limit. With MnemLog, you pay the AI company's own price for what you use. Nobody in the middle marks it up.</p>
-          <p>Then there's privacy. Before you trust any recorder, find out where your words end up. With MnemLog, you decide. Your recordings stay on your iPhone, and nothing goes to an AI service unless you choose one and allow it.</p>
-        </div>
-      </details>
-      <details>
-        <summary>What does it cost? Is there a subscription?</summary>
-        <div>
-          <p>MnemLog is $7.99 in the US, once. There is no subscription. It's sold in some other countries too, where the App Store shows the local price.</p>
-          <p>Transcripts are free, however long you talk, because your iPhone makes them. Apple's AI can write your notes for free too, on iPhones that have it. You'll get the fullest and most accurate notes if you connect an AI service such as Claude or ChatGPT.</p>
-          <p>Notes for an hour of audio cost pennies. You pay the AI company directly, and MnemLog doesn't take a cut. Other services set their own prices.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Do I need an AI service?</summary>
-        <div>
-          <p>No. Recording, transcripts, telling speakers apart, search and quote checking all work without one. On an iPhone with Apple Intelligence you can have free notes too.</p>
-          <p>Full summaries, follow-up emails and answers to questions about your recordings do need an AI service.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Which AI should I choose?</summary>
-        <div>
-          <p>MnemLog works best with Claude or ChatGPT. Apple Intelligence is a free way to try it out: its notes are shorter, and less sure of names and details.</p>
-          <p>You can also connect Gemini, DeepSeek, Qwen or another service. These have been tested less with MnemLog.</p>
-        </div>
-      </details>
-    </div>
-
-    <h3>Privacy</h3>
-    <div class="answers">
-      <details>
-        <summary>Where are my recordings kept?</summary>
-        <div>
-          <p>On your iPhone. MnemLog has no accounts and no servers, so its maker never receives your audio, transcripts or notes. If you back up your iPhone, your recordings are part of that backup, as with any app.</p>
-        </div>
-      </details>
-      <details>
-        <summary>What is sent to an AI service, and when?</summary>
-        <div>
-          <p>Nothing, until you choose a service, add your key and allow it. After that, text goes straight from your iPhone to that service: transcripts, notes, names, words read from photos, calendar details if you turned those on, and your questions.</p>
-          <p>Audio and photos are never sent, and nothing is sent from a recording while it is private. Each recording shows whether its text has left your iPhone. The <a href="/privacy">privacy policy</a> has the details.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Is it legal to record people?</summary>
-        <div>
-          <p>It depends on where you are. In many places everyone in the conversation must agree first. Tell people you are recording, ask if they mind, and check the rules that apply to you.</p>
-        </div>
-      </details>
-    </div>
-
-    <h3>Using MnemLog</h3>
-    <div class="answers">
-      <details>
-        <summary>What happens if my phone rings while I'm recording?</summary>
-        <div>
-          <p>Answering a call pauses the recording. When the call ends MnemLog starts again by itself, and the transcript shows how much was missed. MnemLog doesn't record phone calls.</p>
-          <p>After a call, glance at MnemLog to see that it is recording again.</p>
-          <p>To avoid calls altogether, turn on Airplane Mode before you record, unless you need to be reachable.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Can I lock my iPhone, or use my Apple Watch?</summary>
-        <div>
-          <p>Yes to both. Recording carries on with the iPhone locked. The Apple Watch app is a remote control: start, pause, finish and flag moments. The sound is still recorded by your iPhone, so keep it near the people talking.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Which languages does it understand?</summary>
-        <div>
-          <p>The languages Apple's speech recognition supports on your iPhone. See the list in MnemLog, in Settings under <b>Recordings are in</b>. Each recording is transcribed in one language, so choose the one people will be speaking. The app itself is in English and Spanish.</p>
-        </div>
-      </details>
-      <details id="iphones">
-        <summary>Which iPhones does it work on?</summary>
-        <div>
-          <p>iPhone 11 or later, with iOS 26 or later. Transcripts, and the notes made from them, may not be available on the oldest of these iPhones. Recording and playback still work.</p>
-          <p>Free notes from Apple Intelligence need an iPhone 15 Pro, an iPhone 16 or later, or an iPhone Air.</p>
-        </div>
-      </details>
-      <details>
-        <summary>What if I get a new iPhone, or delete the app?</summary>
-        <div>
-          <p>Your recordings are part of your iPhone's backup, so they come with you when you restore it to a new iPhone. AI keys don't: paste them in again. Check that everything has arrived before you erase the old iPhone.</p>
-          <p>Deleting MnemLog deletes its recordings. Share the ones you want to keep, or back up your iPhone first.</p>
-        </div>
-      </details>
-    </div>
-      <p class="more key"><a href="faq#key">How to get a key for Claude or ChatGPT</a></p>
-      <p class="powers">Not mandatory, but it gives MnemLog superpowers!</p>
-    </section>
-
-    <section class="band" id="tips" aria-labelledby="tips-title">
-      <h2 id="tips-title">Pro Tips</h2>
-
-    <dl class="tips">
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M29 22v-3.5a7 7 0 0 1 14 0V22" fill="none" stroke="#565c76" stroke-width="3"/><path d="M22 34a14 13 0 0 1 28 0v16a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#7b86ad"/><rect x="27" y="40" width="18" height="11" rx="3" fill="#565c76"/><path d="M27 44h18" stroke="#aeb6d4" stroke-width="1.5"/><path d="M30 30h12" stroke="#565c76" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="27" fill="none" stroke="#e5344b" stroke-width="5"/><path d="M17 17l38 38" stroke="#e5344b" stroke-width="5"/></svg>Put your iPhone near the voices</dt><dd>On the table, not in a bag. Clear sound makes the biggest difference to the transcript.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#3b3f52"/><circle cx="36" cy="36" r="24" fill="#ff9500"/><path d="M52 36c0-1.7-1.8-3-4-3h-8.5L31 20.5h-4L30.8 33H24l-3.5-4.5h-3L19.5 36l-2 7.5h3L24 39h6.8L27 51.5h4L39.5 39H48c2.2 0 4-1.3 4-3z" fill="#fff"/></svg>Turn on Airplane Mode</dt><dd>Do it before you record, and calls won't interrupt. Leave Wi-Fi off too. Turn it off afterward to get calls and AI notes again.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="6" y="23" width="60" height="26" rx="13" fill="#f0435a"/><circle cx="16" cy="36" r="3" fill="#fff"/><text x="22" y="39.7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="10.5" textLength="37" lengthAdjust="spacingAndGlyphs" font-weight="650" fill="#fff">Record</text></svg>Record with one tap</dt><dd>Add the Record button to your Lock Screen, Control Center or Action button.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="14" y="17" width="44" height="40" rx="7" fill="#fff" stroke="#2e6bf7" stroke-width="3.5"/><path d="M14 29h44" stroke="#2e6bf7" stroke-width="3.5"/><path d="M25 12v9M47 12v9" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="43" r="8" fill="#f0435a"/></svg>Let your calendar remind you</dt><dd>In Settings, under More options, turn on &ldquo;Ask about upcoming meetings&rdquo;. Say yes now, and you won't be asked when the meeting starts.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><g transform="translate(25.5 22) scale(1)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g></svg>Flag what matters</dt><dd>Tap the flag when something important is said. The notes give it extra weight.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="27" cy="44" r="19" fill="#54508a"/><g transform="translate(18.5 32.5) scale(0.8)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g><path d="M38 9h22a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H48l-7 6v-6h-3a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#fff"/><path d="M40 17.5h18M40 24h11" stroke="#2e6bf7" stroke-width="2.8" stroke-linecap="round"/></svg>Hold the flag to add a note</dt><dd>Type a few words while the recording carries on.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><path d="M25 28h4.5l2.5-4h8l2.5 4H47a3.5 3.5 0 0 1 3.5 3.5V44a3.5 3.5 0 0 1-3.5 3.5H25a3.5 3.5 0 0 1-3.5-3.5V31.5A3.5 3.5 0 0 1 25 28z" fill="#fff"/><circle cx="36" cy="37.5" r="6.5" fill="none" stroke="#54508a" stroke-width="2.8"/></svg>Photograph the whiteboard</dt><dd>Tap the camera while recording. The photo appears in the transcript at that moment, and the notes can use its words.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><circle cx="17" cy="24" r="9" fill="#f28c28"/><text x="17" y="27" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">CA</text><text x="30" y="28.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#c25e00">Carol</text><circle cx="17" cy="48" r="9" fill="#2fae5b"/><text x="17" y="51" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">BO</text><text x="30" y="52.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#1b7f3e">Bob</text></svg>Name each speaker once</dt><dd>Tap a speaker and type a name. It appears everywhere in the recording.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M12 16h48M12 58h34" stroke="#c3c9e0" stroke-width="4" stroke-linecap="round"/><rect x="6" y="24" width="60" height="26" rx="8" fill="#dbe6ff"/><circle cx="19" cy="37" r="8" fill="#2e6bf7"/><path d="M16.8 33.2v7.6l6-3.8z" fill="#fff"/><path d="M33 33h26M33 41h17" stroke="#2e6bf7" stroke-width="4" stroke-linecap="round"/></svg>Tap a sentence to hear it</dt><dd>If a line looks odd, listen to what was really said.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><text x="36" y="29" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="650" fill="#171a2b">Alice?</text><circle cx="24" cy="48" r="10" fill="#2fae5b"/><path d="M19.5 48.3l3.2 3.2 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="48" r="10" fill="#dbe6ff"/><path d="M43.5 52.5l.8-3.3 6.3-6.3 2.5 2.5-6.3 6.3z" fill="#2e6bf7"/></svg>Confirm the spellings</dt><dd>Answer &ldquo;Are these correct?&rdquo; and MnemLog remembers those names and terms next time.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M33 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7zM54 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7z" fill="#2e6bf7"/></svg>Check a quote</dt><dd>Tap the quotation marks on the Recordings page and paste it. MnemLog finds the moment and shows which words differ.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M27 29h-5a4 4 0 0 0-4 4v20a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V33a4 4 0 0 0-4-4h-5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><path d="M36 13v31M28.5 37l7.5 7.5 7.5-7.5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Import recordings</dt><dd>Bring in audio from other apps, devices or files. Tap the arrow on the Recordings page, or share the recording and choose MnemLog.</dd></div>
-    </dl>
+      <p class="by"><a href="faq#maker">Made by a reporter. Here’s why.</a></p>
     </section>
 
     <section class="band ask" aria-labelledby="ask-title">
@@ -724,7 +600,6 @@
     addEventListener("resize", () => { place(); point(); });
     show(0);
   
-    $("older").onclick = () => { $("iphones").open = true; };
     /* The videos load only when someone presses play. */
     const film = $("film"), player = $("player");
     document.querySelectorAll("[data-video]").forEach(b => b.onclick = () => {
@@ -733,10 +608,18 @@
       player.setAttribute("aria-label", b.getAttribute("aria-label").replace("Play the video ", ""));
       film.poster = `videos/${name}-poster.webp`;
       film.src = `videos/${name}.mp4`;
-      player.showModal();
+      if (!player.open) player.showModal();
+      overlay();
       film.play().catch(() => {});
     });
-    player.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
+    /* Buttons over the video, shown only while the same button is in the picture. */
+    const overlay = () => document.querySelectorAll(".hot").forEach(b => {
+      const t = film.currentTime;
+      b.hidden = !(film.getAttribute("src") === `videos/${b.dataset.on}.mp4` && t >= +b.dataset.from && t < +b.dataset.to);
+    });
+    document.querySelectorAll("[data-seek]").forEach(b => b.onclick = () => { film.currentTime = b.dataset.seek; film.play().catch(() => {}); });
+    ["timeupdate", "seeked", "loadedmetadata", "emptied"].forEach(e => film.addEventListener(e, overlay));
+    player.addEventListener("close", () => { if (player.open) return; film.pause(); film.removeAttribute("src"); film.load(); });
     player.addEventListener("click", e => { if (e.target === player) player.close(); });
     $("shut").onclick = () => player.close();
     /* An email link does nothing on a computer with no email app set up, so the address can be copied too. */

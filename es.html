@@ -26,6 +26,7 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>{ const to = {"faq": "preguntas", "tips": "trucos", "setup": "guias", "story": "preguntas#maker", "iphones": "preguntas#iphones"}[location.hash.slice(1)]; if (to) location.replace(to); }</script>
   <style>
     /* Colours are the app's own, as in style.css. */
     :root {
@@ -156,20 +157,6 @@
     .pitch { text-align: right; }
     .row { display: grid; grid-template-columns: 1.35fr 1.15fr .87fr; margin-top: 1.75rem; padding-block: 1.5rem; border-block: 1px solid var(--rule); }
     .row > * + * { margin-left: calc(var(--gap, 4rem) / 2); padding-left: calc(var(--gap, 4rem) / 2); border-left: 1px solid var(--rule); }
-    .band .key { margin-top: 1.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
-    .band .powers { margin-top: .5rem; font-style: italic; }
-    /* The story, set like a newspaper: headline, rule, two columns. */
-    .story { --news: ui-serif, "New York", Georgia, "Times New Roman", serif; }
-    .story .kick { margin: 0 0 .6rem; font-weight: 700; color: var(--link); }
-    .story .cols p { break-inside: avoid; text-wrap: pretty; }
-    .story > h2 { margin: 0 0 1.4rem; font: 600 clamp(2rem, 5.6vw, 3rem)/1.15 var(--news); letter-spacing: -.01em; }
-    .cols { columns: 2; column-gap: 2.25rem; column-rule: 1px solid var(--rule); padding-top: 1.2rem; border-top: 1px solid var(--rule); font: 1.06rem/1.6 var(--news); }
-    .cols p { margin: 0 0 1rem; line-height: 1.6; orphans: 2; widows: 2; }
-    .cols p:first-child::first-letter { float: left; padding: .05em .09em 0 0; font-size: 3.5em; font-weight: 600; line-height: .82; color: var(--link); }
-    .cols .end { break-inside: avoid; }
-    .cols .sign { margin-bottom: 0; break-inside: avoid; break-before: avoid; }
-    @media (min-width: 40.01rem) { .cols .end { margin-bottom: 0; } }  /* both columns end on the same line */
-    @media (max-width: 40rem) { .cols { columns: 1; } }
     .words { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; line-height: 1.45; }
     .words h2 { display: inline; font-size: 1.5rem; letter-spacing: -.01em; }
     .words .say, .words .part { display: inline; margin-left: .3rem; color: var(--quiet); }
@@ -213,9 +200,14 @@
     .play { position: absolute; right: .9rem; bottom: .9rem; display: flex; align-items: center; gap: .55rem; padding: .5rem 1rem .5rem .95rem; border-radius: 99px; background: #2e6bf7; color: #fff; font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgb(20 30 80 / .35); }
     .play::before { content: ""; border-left: .8rem solid #fff; border-block: .5rem solid transparent; }
     .card:hover .play { background: #2459dc; }
-    dialog { margin: auto; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+    dialog { margin: auto; padding: 0; max-width: none; max-height: none; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
     dialog::backdrop { background: rgb(13 14 24 / .8); }
     dialog video { display: block; height: min(90svh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; }
+    .hot { position: absolute; padding: 0; border: 0; border-radius: 1.1rem; background: transparent; cursor: pointer; }
+    .hot:hover, .hot:focus-visible { outline: 3px solid #12122a; outline-offset: 3px; }
+    .hot[hidden] { display: none; }
+    .hot.next { top: .7rem; left: .7rem; height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; background: rgb(13 14 24 / .72); color: #fff; font-size: .9375rem; font-weight: 600; }
+    a.hot { border-radius: .6rem; }
     #shut { position: absolute; z-index: 1; top: .7rem; right: .7rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(13 14 24 / .72); color: #fff; font-size: 1.6rem; line-height: 1; }
     .more { margin-top: 1.5rem; }
     .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
@@ -242,7 +234,7 @@
       .lockup { font-size: 3.75rem; }
       .hero h1 { font-size: 1.55rem; }
       .hero { --gap: 2rem; }
-      .top nav { gap: 1.5rem; }
+      .top nav { gap: 1rem; font-size: .9375rem; }
       .hero .needs { font-size: .875rem; }
       .peek { height: 13.65rem; }
       .peek.mid { display: none; }
@@ -267,18 +259,45 @@
       .page .tabs { margin-top: .75rem; }
     }
     @media (max-width: 62rem) and (min-width: 44rem) { .band, .band.narrow, .hero, .page, .lang { max-width: 44rem; } }
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .card, .tile { transition: none; } }
+    .top nav a[aria-current] { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .tile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.1rem; padding: 1.3rem 1.4rem; border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .18s; }
+    .tile:hover { box-shadow: 0 0 0 2px var(--blue); }
+    .tile svg { grid-row: span 2; color: var(--blue); }
+    .tile b { align-self: end; font-size: 1.3rem; font-weight: 750; line-height: 1.2; letter-spacing: -.015em; }
+    .tile span { align-self: start; color: var(--quiet); font-size: .9688rem; line-height: 1.4; }
+    .by { margin-top: 1.75rem; text-align: center; }
+    /* Video Guides, Pro Tips and FAQ */
+    .sub { max-width: 68rem; margin: 1.5rem auto 0; }
+    .sub .lockup { font-size: 2.1rem; }
+    .sub h1 { margin-top: 1.25rem; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; }
+    .sub .lead { font-size: 1.1875rem; }
+    .sub + .band { margin-top: 1.5rem; }
+    .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+    .howto .steps { display: block; margin: 0; padding: 1.25rem 1.4rem; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); }
+    .howto .steps:last-child { grid-column: 1 / -1; }
+    .howto .steps h3 { margin: 0 0 .6rem; text-decoration: none; }
+    .howto .steps p { margin-top: .8rem; }
+    .howto + p { margin-top: 1rem; color: var(--quiet); font-size: .9375rem; }
+    @media (max-width: 62rem) {
+      .top nav { gap: clamp(.5rem, 2.7vw, 2.25rem); font-size: clamp(.7rem, 3.45vw, 1.0625rem); }
+      .tiles, .howto { grid-template-columns: 1fr; gap: .9rem; }
+      .howto .steps:last-child { grid-column: auto; }
+      .sub { max-width: 34rem; }
+    }
+    @media (max-width: 62rem) and (min-width: 44rem) { .sub { max-width: 44rem; } }
     @media print { details > div { display: block; } }
     .hero h1 { font-size: clamp(.8rem, 4.05vw, 1.55rem); }
-    @media (min-width: 62.01rem) { .hero h1 { font-size: 1.5rem; } }
+    @media (min-width: 62.01rem) { .hero h1 { font-size: 1.5rem; } .top nav { gap: 1.5rem; } }
     @media (min-width: 62.01rem) and (max-width: 72rem) { .hero h1 { font-size: 1.25rem; } .top nav { gap: .9rem; font-size: .875rem; } }
-    @media (max-width: 62rem) { .top nav { gap: clamp(.5rem, 2.6vw, 2rem); font-size: clamp(.66rem, 3.3vw, 1.0625rem); } }
+    @media (max-width: 62rem) { .top nav { gap: clamp(.45rem, 2.3vw, 2rem); font-size: clamp(.66rem, 3.2vw, 1.0625rem); } }
   </style>
 </head>
 <body>
   <nav class="lang" aria-label="Idioma"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.5 7h15M4.5 17h15"/></svg><a href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">|</i><b lang="es">Español</b></nav>
   <header class="top">
-    <nav aria-label="En esta página"><a href="#videos">¿Mnem qué?</a><a href="#plan">Calendario</a><a href="#demo">Pruébalo</a><a href="#faq">Preguntas</a><a href="#tips">Trucos</a></nav>
+    <nav aria-label="Menú"><a href="es#videos">¿Mnem qué?</a><a href="es#demo">Pruébalo</a><a href="guias">Guías en video</a><a href="trucos">Trucos</a><a href="preguntas">Preguntas</a></nav>
   </header>
 
   <main>
@@ -304,7 +323,7 @@
         </div>
         <div class="pitch">
           <p class="lead">MnemLog graba, transcribe y escribe notas en tu iPhone.</p>
-          <p class="needs">iPhone 11 o posterior con iOS&nbsp;26. <span>¿Más antiguo? <a href="#iphones" id="older">Mira&nbsp;esto</a>.</span></p>
+          <p class="needs">iPhone 11 o posterior con iOS&nbsp;26. <span>¿Más antiguo? <a href="preguntas#iphones">Mira&nbsp;esto</a>.</span></p>
         </div>
       </div>
     </div>
@@ -356,7 +375,7 @@
     </section>
     <div class="page">
       <p class="try">Adelante, toca un botón que brille.</p>
-      <noscript><p>La demostración necesita JavaScript. Las preguntas de abajo cuentan lo mismo con palabras.</p></noscript>
+      <noscript><p>La demostración necesita JavaScript. Las <a href="preguntas">preguntas</a> cuentan lo mismo con palabras.</p></noscript>
       <nav class="tabs" id="tabs" aria-label="Pantallas de la demostración"></nav>
       <div class="phone"><div class="screen" id="screen"><img id="shot" src="tour/record.webp" width="880" height="1912" alt=""></div></div>
       <div class="side" id="side">
@@ -372,156 +391,13 @@
       <div class="foot"><p><i>*Grabaciones, transcripciones y resúmenes simulados. Las imágenes y los videos están en inglés; la app también está en español.</i></p></div>
     </div>
 
-    <section class="band narrow story" id="story" aria-labelledby="story-title">
-      <p class="kick">Hecho por un reportero</p>
-      <h2 id="story-title">Transcribir horas de entrevistas le quitó la gracia a escribir.</h2>
-      <div class="cols">
-        <p>Todo reportero que ha tenido el cierre encima conoce el fastidio de buscar esa cita de oro enterrada entre tanta palabrería.</p>
-        <p>Las grabadoras con IA prometen facilitar ese trabajo más que nunca y, aun cuando cumplen, acaban costando mucho. Probé varias y me decepcionaron.</p>
-        <p>Por eso creé MnemLog, una app con la precisión y la privacidad como base.</p>
-        <p>Tus grabaciones se quedan en tu iPhone. Nada llega a un servicio de IA si tú no lo dices.</p>
-        <p>Ya sea una entrevista, una reunión, una clase o una charla de padres sobre la próxima venta de pasteles, MnemLog está a un botón de distancia.</p>
-        <p class="end">Sin suscripciones. Sin extras. Sin trampas. Solo una app con un nombre gracioso que se toma tus notas en serio.</p>
-        <p class="sign"><a href="mailto:brian@mnemlog.com">brian@mnemlog.com</a></p>
+    <section class="band" aria-label="Más sobre MnemLog">
+      <div class="tiles">
+        <a class="tile" href="guias"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="7"/><path d="M20 17.5v13l11-6.5z" fill="currentColor"/></svg><b>Guías en video</b><span>Configura MnemLog en un minuto.</span></a>
+        <a class="tile" href="trucos"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 34h14M19 40h10M17 34c0-5-6-7-6-15a13 13 0 0 1 26 0c0 8-6 10-6 15"/></svg><b>Trucos</b><span>Pequeños trucos para grabar mejor.</span></a>
+        <a class="tile" href="preguntas"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H25l-9 7v-7H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M20 19a4 4 0 1 1 5.6 3.6c-1.1.5-1.6 1.2-1.6 2.4"/><path d="M24 29.5v.1"/></svg><b>Preguntas</b><span>Privacidad, precios y todo lo demás.</span></a>
       </div>
-    </section>
-
-    <section class="band narrow" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Preguntas</h2>
-    <h3>Sobre MnemLog</h3>
-    <div class="answers">
-      <details>
-        <summary>¿Qué es MnemLog? (¿Y por qué ese nombre tan raro?)</summary>
-        <div>
-          <p>MnemLog lo diseñó un periodista al que le habría encantado tener algo así allá en los viejos tiempos. Graba, transcribe y resume entrevistas, clases, reuniones y todo lo que se les parezca, para que puedas estar presente. O distraerte por completo sin pagar las consecuencias después.</p>
-          <p>El nombre viene de <i>mneme</i>, «memoria» en griego. Es la misma raíz de <i>mnemotecnia</i>.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Qué hace MnemLog?</summary>
-        <div>
-          <p>Graba, o importa una grabación de otra app o dispositivo. Después te da una transcripción completa en la que puedes buscar, y distingue a las personas que hablan. Puedes:</p>
-          <ul>
-            <li>Poner nombre a cada persona y corregir los nombres y términos que entendió mal.</li>
-            <li>Marcar los momentos importantes cuando ocurren.</li>
-            <li>Tomar fotos mientras grabas, por ejemplo de las diapositivas o de quien habla.</li>
-            <li>Comprobar una cita con lo que se dijo de verdad.</li>
-            <li>Recibir notas y un resumen, con enlaces a la grabación.</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Ya tengo una app que hace esto. ¿Por qué usar MnemLog?</summary>
-        <div>
-          <p>Porque MnemLog está hecho por y para alguien que no quiere pagar 200 dolarotes por una grabadora y después una suscripción mensual con límite mensual. Con MnemLog pagas lo que usas, al precio de la propia empresa de IA. Nadie se queda con una parte en el camino.</p>
-          <p>Y está la privacidad. Antes de confiar en cualquier grabadora, averigua adónde van a parar tus palabras. Con MnemLog decides tú. Tus grabaciones se quedan en tu iPhone, y nada llega a un servicio de IA si no eliges uno y lo permites.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Cuánto cuesta? ¿Hay suscripción?</summary>
-        <div>
-          <p>En Estados Unidos, MnemLog cuesta US$7.99, una sola vez. No hay suscripción. También se vende en otros países, donde el App Store muestra el precio local.</p>
-          <p>Las transcripciones son gratis, hables lo que hables, porque las hace tu iPhone. La IA de Apple también puede escribir tus notas gratis, en los iPhone que la tienen. Las notas más completas y precisas las tendrás si conectas un servicio de IA como Claude o ChatGPT.</p>
-          <p>Las notas de una hora de audio cuestan centavos. Le pagas directamente a la empresa de IA, y MnemLog no se lleva nada. Otros servicios ponen sus propios precios.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Necesito un servicio de IA?</summary>
-        <div>
-          <p>No. Grabar, transcribir, distinguir a las personas, buscar y comprobar citas funciona sin él. En un iPhone con Apple Intelligence también puedes tener notas gratis.</p>
-          <p>Los resúmenes completos, los correos de seguimiento y las respuestas a preguntas sobre tus grabaciones sí necesitan un servicio de IA.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Qué IA elijo?</summary>
-        <div>
-          <p>MnemLog funciona mejor con Claude o ChatGPT. Apple Intelligence es una forma gratuita de probarlo: sus notas son más cortas y menos seguras con los nombres y los detalles.</p>
-          <p>También puedes conectar Gemini, DeepSeek, Qwen u otro servicio. Con MnemLog, estos se han probado menos.</p>
-        </div>
-      </details>
-    </div>
-
-    <h3>Privacidad</h3>
-    <div class="answers">
-      <details>
-        <summary>¿Dónde se guardan mis grabaciones?</summary>
-        <div>
-          <p>En tu iPhone. MnemLog no tiene cuentas ni servidores, así que su creador nunca recibe tu audio, tus transcripciones ni tus notas. Si haces copias de seguridad de tu iPhone, tus grabaciones forman parte de la copia, como con cualquier app.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Qué se envía a un servicio de IA, y cuándo?</summary>
-        <div>
-          <p>Nada, hasta que elijas un servicio, agregues tu clave y lo permitas. Después, el texto va directamente de tu iPhone a ese servicio: transcripciones, notas, nombres, palabras leídas en las fotos, datos del calendario si los activaste, y tus preguntas.</p>
-          <p>El audio y las fotos nunca se envían, y de una grabación no se envía nada mientras sea privada. Cada grabación muestra si su texto ha salido de tu iPhone. Los detalles están en la <a href="/privacy">política de privacidad</a> (en inglés).</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Es legal grabar a otras personas?</summary>
-        <div>
-          <p>Depende de dónde estés. En muchos lugares, todas las personas de la conversación tienen que aceptarlo antes. Avisa que estás grabando, pregunta si les molesta y consulta las reglas que se aplican en tu caso.</p>
-        </div>
-      </details>
-    </div>
-
-    <h3>Cómo usar MnemLog</h3>
-    <div class="answers">
-      <details>
-        <summary>¿Qué pasa si me llaman mientras grabo?</summary>
-        <div>
-          <p>Si contestas una llamada, la grabación se pausa. Cuando la llamada termina, MnemLog vuelve a grabar solo, y la transcripción muestra cuánto se perdió. MnemLog no graba llamadas telefónicas.</p>
-          <p>Después de una llamada, échale un vistazo a MnemLog para ver que está grabando otra vez.</p>
-          <p>Para evitar las llamadas, activa el modo de avión antes de grabar, a menos que tengan que poder localizarte.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Puedo bloquear mi iPhone o usar mi Apple Watch?</summary>
-        <div>
-          <p>Sí a las dos cosas. La grabación continúa con el iPhone bloqueado. La app del Apple Watch es un control remoto: empieza, pausa, termina y marca momentos. El sonido lo sigue grabando tu iPhone, así que déjalo cerca de quienes hablan.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Qué idiomas entiende?</summary>
-        <div>
-          <p>Los que admite el reconocimiento de voz de Apple en tu iPhone. La lista está en MnemLog, en Ajustes, en <b>Las grabaciones están en</b>. Cada grabación se transcribe en un solo idioma, así que elige el que se va a hablar. La app está en español y en inglés.</p>
-        </div>
-      </details>
-      <details id="iphones">
-        <summary>¿En qué iPhone funciona?</summary>
-        <div>
-          <p>En el iPhone 11 o posterior, con iOS 26 o posterior. En los más antiguos, puede que no haya transcripciones ni las notas que se hacen con ellas. Grabar y reproducir sí funciona.</p>
-          <p>Las notas gratis de Apple Intelligence necesitan un iPhone 15 Pro, un iPhone 16 o posterior, o un iPhone Air.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Y si cambio de iPhone o elimino la app?</summary>
-        <div>
-          <p>Tus grabaciones forman parte de la copia de seguridad de tu iPhone, así que te acompañan cuando la restauras en uno nuevo. Las claves de IA no: pégalas otra vez. Comprueba que haya llegado todo antes de borrar el iPhone anterior.</p>
-          <p>Si eliminas MnemLog, se eliminan sus grabaciones. Antes, comparte las que quieras conservar o haz una copia de seguridad.</p>
-        </div>
-      </details>
-    </div>
-      <p class="more key"><a href="preguntas#key">Cómo conseguir una clave de Claude o ChatGPT</a></p>
-      <p class="powers">No es obligatorio, ¡pero le da superpoderes a MnemLog!</p>
-    </section>
-
-    <section class="band" id="tips" aria-labelledby="tips-title">
-      <h2 id="tips-title">Trucos</h2>
-
-    <dl class="tips">
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M29 22v-3.5a7 7 0 0 1 14 0V22" fill="none" stroke="#565c76" stroke-width="3"/><path d="M22 34a14 13 0 0 1 28 0v16a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#7b86ad"/><rect x="27" y="40" width="18" height="11" rx="3" fill="#565c76"/><path d="M27 44h18" stroke="#aeb6d4" stroke-width="1.5"/><path d="M30 30h12" stroke="#565c76" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="27" fill="none" stroke="#e5344b" stroke-width="5"/><path d="M17 17l38 38" stroke="#e5344b" stroke-width="5"/></svg>Pon tu iPhone cerca de las voces</dt><dd>En la mesa, no en la mochila. Un sonido claro es lo que más mejora la transcripción.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#3b3f52"/><circle cx="36" cy="36" r="24" fill="#ff9500"/><path d="M52 36c0-1.7-1.8-3-4-3h-8.5L31 20.5h-4L30.8 33H24l-3.5-4.5h-3L19.5 36l-2 7.5h3L24 39h6.8L27 51.5h4L39.5 39H48c2.2 0 4-1.3 4-3z" fill="#fff"/></svg>Activa el modo de avión</dt><dd>Hazlo antes de grabar y las llamadas no interrumpirán. Deja también el Wi-Fi apagado. Desactívalo al terminar para volver a tener llamadas y notas de IA.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="6" y="23" width="60" height="26" rx="13" fill="#f0435a"/><circle cx="16" cy="36" r="3" fill="#fff"/><text x="22" y="39.7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="10.5" textLength="37" lengthAdjust="spacingAndGlyphs" font-weight="650" fill="#fff">Grabar</text></svg>Graba con un toque</dt><dd>Agrega el botón Grabar a la pantalla de bloqueo, al Centro de control o al botón de acción.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><rect x="14" y="17" width="44" height="40" rx="7" fill="#fff" stroke="#2e6bf7" stroke-width="3.5"/><path d="M14 29h44" stroke="#2e6bf7" stroke-width="3.5"/><path d="M25 12v9M47 12v9" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="43" r="8" fill="#f0435a"/></svg>Deja que tu calendario te avise</dt><dd>En Ajustes, en Más opciones, activa «Preguntar por las próximas reuniones». Di que sí ahora y no te preguntará cuando empiece la reunión.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><g transform="translate(25.5 22) scale(1)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g></svg>Marca lo importante</dt><dd>Toca la bandera cuando se diga algo importante. Las notas le dan más peso.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="27" cy="44" r="19" fill="#54508a"/><g transform="translate(18.5 32.5) scale(0.8)"><path d="M2 1v27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 2.5c5-3 9 2 18-.8v13.6c-9 2.8-13-2.2-18 .8z" fill="#fff"/></g><path d="M38 9h22a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H48l-7 6v-6h-3a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#fff"/><path d="M40 17.5h18M40 24h11" stroke="#2e6bf7" stroke-width="2.8" stroke-linecap="round"/></svg>Mantén presionada la bandera para agregar una nota</dt><dd>Escribe unas palabras mientras la grabación continúa.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#221c50"/><circle cx="36" cy="36" r="23" fill="#54508a"/><path d="M25 28h4.5l2.5-4h8l2.5 4H47a3.5 3.5 0 0 1 3.5 3.5V44a3.5 3.5 0 0 1-3.5 3.5H25a3.5 3.5 0 0 1-3.5-3.5V31.5A3.5 3.5 0 0 1 25 28z" fill="#fff"/><circle cx="36" cy="37.5" r="6.5" fill="none" stroke="#54508a" stroke-width="2.8"/></svg>Fotografía el pizarrón</dt><dd>Toca la cámara mientras grabas. La foto aparece en ese momento de la transcripción, y las notas pueden usar sus palabras.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><circle cx="17" cy="24" r="9" fill="#f28c28"/><text x="17" y="27" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">CA</text><text x="30" y="28.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#c25e00">Carol</text><circle cx="17" cy="48" r="9" fill="#2fae5b"/><text x="17" y="51" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">BO</text><text x="30" y="52.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="650" fill="#1b7f3e">Bob</text></svg>Pon cada nombre una sola vez</dt><dd>Toca a una persona y escribe su nombre. Aparece en toda la grabación.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M12 16h48M12 58h34" stroke="#c3c9e0" stroke-width="4" stroke-linecap="round"/><rect x="6" y="24" width="60" height="26" rx="8" fill="#dbe6ff"/><circle cx="19" cy="37" r="8" fill="#2e6bf7"/><path d="M16.8 33.2v7.6l6-3.8z" fill="#fff"/><path d="M33 33h26M33 41h17" stroke="#2e6bf7" stroke-width="4" stroke-linecap="round"/></svg>Toca una frase para escucharla</dt><dd>Si una línea te parece rara, escucha lo que se dijo de verdad.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><text x="36" y="29" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="650" fill="#171a2b">¿Alicia?</text><circle cx="24" cy="48" r="10" fill="#2fae5b"/><path d="M19.5 48.3l3.2 3.2 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="48" r="10" fill="#dbe6ff"/><path d="M43.5 52.5l.8-3.3 6.3-6.3 2.5 2.5-6.3 6.3z" fill="#2e6bf7"/></svg>Confirma cómo se escribe</dt><dd>Responde a «¿Están bien escritos?» y MnemLog recordará esos nombres y términos la próxima vez.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M33 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7zM54 24c-9 1.5-15 8-15 16.5 0 5 3 8.5 7.5 8.5 4 0 7-3 7-6.8s-2.8-6.5-6.5-6.5c-.6 0-1.2.1-1.6.2.9-3.6 4.2-6.5 8.6-7.7z" fill="#2e6bf7"/></svg>Comprueba una cita</dt><dd>Toca las comillas en la página Grabaciones y pégala. MnemLog encuentra el momento y muestra qué palabras cambian.</dd></div>
-      <div><dt><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="17" fill="#fff"/><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="#d3d8ee"/><path d="M27 29h-5a4 4 0 0 0-4 4v20a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V33a4 4 0 0 0-4-4h-5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round"/><path d="M36 13v31M28.5 37l7.5 7.5 7.5-7.5" fill="none" stroke="#2e6bf7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Importa grabaciones</dt><dd>Trae audio de otras apps, dispositivos o archivos. Toca la flecha en la página Grabaciones, o comparte la grabación y elige MnemLog.</dd></div>
-    </dl>
+      <p class="by"><a href="preguntas#maker">Hecho por un reportero. Te cuento por qué.</a></p>
     </section>
 
     <section class="band ask" aria-labelledby="ask-title">
@@ -728,7 +604,6 @@
     addEventListener("resize", () => { place(); point(); });
     show(0);
   
-    $("older").onclick = () => { $("iphones").open = true; };
     /* The videos load only when someone presses play. */
     const film = $("film"), player = $("player");
     document.querySelectorAll("[data-video]").forEach(b => b.onclick = () => {
@@ -737,10 +612,18 @@
       player.setAttribute("aria-label", b.getAttribute("aria-label").replace("Reproducir el video ", ""));
       film.poster = `videos/${name}-poster.webp`;
       film.src = `videos/${name}.mp4`;
-      player.showModal();
+      if (!player.open) player.showModal();
+      overlay();
       film.play().catch(() => {});
     });
-    player.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
+    /* Buttons over the video, shown only while the same button is in the picture. */
+    const overlay = () => document.querySelectorAll(".hot").forEach(b => {
+      const t = film.currentTime;
+      b.hidden = !(film.getAttribute("src") === `videos/${b.dataset.on}.mp4` && t >= +b.dataset.from && t < +b.dataset.to);
+    });
+    document.querySelectorAll("[data-seek]").forEach(b => b.onclick = () => { film.currentTime = b.dataset.seek; film.play().catch(() => {}); });
+    ["timeupdate", "seeked", "loadedmetadata", "emptied"].forEach(e => film.addEventListener(e, overlay));
+    player.addEventListener("close", () => { if (player.open) return; film.pause(); film.removeAttribute("src"); film.load(); });
     player.addEventListener("click", e => { if (e.target === player) player.close(); });
     $("shut").onclick = () => player.close();
     /* An email link does nothing on a computer with no email app set up, so the address can be copied too. */
